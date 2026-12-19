@@ -1,0 +1,23 @@
+---
+const rows = [..."DVOJBODKA"].map((c) => c.charCodeAt(0).toString(2).padStart(8, "0"));
+---
+<section id="about">
+  <div class="ty tl" aria-hidden="true">&lt;section id="o-nas"&gt;</div>
+  <h2 class="hd">Dizajn : kód : video<i>_</i></h2>
+  <div class="about">
+    <div><p>Sme dvaja študenti IT, elektrotechniky a robotiky s vášňou pre estetiku. Robíme statické weby a WordPress, ktoré sú rýchle a reprezentujú klienta lepšie než bežný web.</p><p>Okrem webov sa staráme o sociálne siete, strihame videá a tvoríme plagáty a príspevky na Instagram. K statickým webom ponúkame vlastný <span class="mk">admin panel</span>, takže obsah zmeníte sami a web ostane rýchly.</p></div>
+    <div class="stats"><div><div class="big">95+</div><p>rýchlosť našich webov</p></div><div><div class="big">0</div><p>šablón, každý projekt na mieru</p></div><div><div class="big">3</div><p>zamerania: web, video, grafika</p></div></div>
+  </div>
+  <div class="binw"><div class="bin" id="bin" aria-hidden="true">{rows.map((b) => Array.from({ length: 72 }, (_, c) => <i class={b[c % 8] === "1" ? "on" : undefined}></i>))}</div></div>
+  <div class="cells">
+    <div class="cell"><h3>Statické weby</h3><p>Čistý HTML, CSS a JS bez zbytočného balastu.</p></div>
+    <div class="cell"><h3>Vlastný admin panel</h3><p>Spravujte obsah bez programátora a bez WordPressu.</p></div>
+    <div class="cell"><h3>Dizajn na mieru</h3><p>Každý projekt vychádza z klienta, nie zo šablóny.</p></div>
+  </div>
+<div class="cells">
+    <div class="cell"><h3>Výsledok pred štýlom</h3><p>Každé rozhodnutie v dizajne overujeme otázkou, či pomáha vášmu rastu.</p></div>
+    <div class="cell"><h3>Menej projektov, plné nasadenie</h3><p>Berieme len toľko projektov, aby sme každému dali všetko.</p></div>
+    <div class="cell"><h3>Ľudia na prvom mieste</h3><p>Za každou značkou je človek s reálnym príbehom. Web má pôsobiť ľudsky.</p></div>
+    <div class="cell"><h3>Zámer pred rýchlosťou</h3><p>Náhlenie sa vráti ako chyby. Každá vrstva si zaslúži svoje miesto.</p></div>
+  </div>
+</section>

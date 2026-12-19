@@ -1,0 +1,30 @@
+---
+import "../styles/global.css";
+import "../styles/layout.css";
+import "../styles/tailwind.css";
+const { title = "DVOJBODKA: štúdio pre weby, video a grafiku", description = "Dvaja študenti IT, elektrotechniky a robotiky. Statické weby, WordPress, sociálne siete a grafika." } = Astro.props;
+---
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#141416" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Fira+Code:wght@400;700&family=Doto:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Preskočiť na obsah</a>
+    <slot />
+    <script>
+      import "../scripts/main.js";
+      import "../scripts/typing.js";
+      import "../scripts/form.js";
+      import "../scripts/crt.js";
+    </script>
+  </body>
+</html>

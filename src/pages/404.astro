@@ -1,0 +1,146 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="404 — Stránka nenájdená">
+  <div id="snake-wrap" style="position:fixed;inset:0;background:#0a0a0a;overflow:hidden;">
+    <canvas id="snake-canvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;"></canvas>
+    <div style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:#daf407;font-family:var(--mo);font-size:0.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.6;">
+      Stránka nenájdená · použite šípky alebo WASD
+    </div>
+  </div>
+  <script is:inline>
+    (function() {
+      const canvas = document.getElementById("snake-canvas");
+      const ctx = canvas.getContext("2d");
+      const ACCENT = "#daf407";
+      const BG = "#0a0a0a";
+      const GRID = "rgba(255,255,255,0.12)";
+      let cell = 12;
+      let cols, rows, w, h;
+      let snake = [];
+      let dir = 0;
+      let food = [];
+      let score = 0;
+      let gameLoop;
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+        cell = Math.max(8, Math.round(Math.min(w, h) / 60));
+        cols = Math.floor(w / cell);
+        rows = Math.floor(h / cell);
+        if (snake.length === 0) init();
+      }
+
+      function init() {
+        const cx = Math.floor(cols / 2);
+        const cy = Math.floor(rows / 2);
+        snake = [{x: cx, y: cy}, {x: cx-1, y: cy}, {x: cx-2, y: cy}];
+        dir = 0;
+        score = 0;
+        spawnFood();
+      }
+
+      function spawnFood() {
+        food = [];
+        // Spell "404" as food clusters
+        const digits = "404";
+        const bw = digits.length * 6 + (digits.length - 1) * 2;
+        const k = Math.max(1, Math.floor(Math.min((cols * 0.6) / bw, (rows * 0.4) / 7)));
+        const gx0 = Math.floor((cols - bw * k) / 2);
+        const gy0 = Math.floor((rows - 7 * k) / 2);
+        const D = {
+          "0": [".####.", "##..##", "##..##", "##..##", "##..##", "##..##", ".####."],
+          "4": ["##..##", "##..##", "##..##", "######", "....##", "....##", "....##"],
+        };
+        for (let di = 0; di < digits.length; di++) {
+          const bitmap = D[digits[di]];
+          const left = gx0 + di * (6 + 2) * k;
+          for (let r = 0; r < 7; r++) {
+            for (let c = 0; c < 6; c++) {
+              if (bitmap[r][c] !== "#") continue;
+              for (let sy = 0; sy < k; sy++) {
+                for (let sx = 0; sx < k; sx++) {
+                  food.push({x: left + c * k + sx, y: gy0 + r * k + sy});
+                }
+              }
+            }
+          }
+        }
+      }
+
+      const DX = [1, 0, -1, 0];
+      const DY = [0, 1, 0, -1];
+
+      function step() {
+        const head = snake[0];
+        const nx = head.x + DX[dir];
+        const ny = head.y + DY[dir];
+        // Wrap around
+        const wx = (nx + cols) % cols;
+        const wy = (ny + rows) % rows;
+        // Check self collision
+        if (snake.some(s => s.x === wx && s.y === wy)) {
+          init();
+          return;
+        }
+        snake.unshift({x: wx, y: wy});
+        // Check food
+        const fi = food.findIndex(f => f.x === wx && f.y === wy);
+        if (fi !== -1) {
+          food.splice(fi, 1);
+          score++;
+          if (food.length === 0) spawnFood();
+        } else {
+          snake.pop();
+        }
+      }
+
+      function draw() {
+        ctx.fillStyle = BG;
+        ctx.fillRect(0, 0, w, h);
+        // Grid
+        ctx.fillStyle = GRID;
+        for (let x = 0; x < cols; x++) {
+          for (let y = 0; y < rows; y++) {
+            ctx.fillRect(x * cell + 1, y * cell + 1, cell - 2, cell - 2);
+          }
+        }
+        // Food
+        ctx.fillStyle = ACCENT;
+        for (const f of food) {
+          ctx.fillRect(f.x * cell + 2, f.y * cell + 2, cell - 4, cell - 4);
+        }
+        // Snake
+        ctx.fillStyle = ACCENT;
+        for (const s of snake) {
+          ctx.fillRect(s.x * cell + 1, s.y * cell + 1, cell - 2, cell - 2);
+        }
+        // Score
+        ctx.fillStyle = ACCENT;
+        ctx.font = "bold 24px monospace";
+        ctx.fillText(String(score).padStart(4, "0"), 20, 40);
+      }
+
+      function loop() {
+        step();
+        draw();
+      }
+
+      window.addEventListener("keydown", (e) => {
+        const map = { ArrowRight:0, ArrowDown:1, ArrowLeft:2, ArrowUp:3, d:0, s:1, a:2, w:3, D:0, S:1, A:2, W:3 };
+        const d = map[e.key];
+        if (d !== undefined) {
+          e.preventDefault();
+          if (d !== (dir + 2) % 4) dir = d;
+        }
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      gameLoop = setInterval(loop, 1000 / 14);
+    })();
+  </script>
+</Base>

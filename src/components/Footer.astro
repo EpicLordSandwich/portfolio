@@ -1,0 +1,124 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="ft">
+  <div class="ft-mark" aria-label="DVOJBODKA">
+    <span>DVOJBODKA</span><i aria-hidden="true">:</i>
+  </div>
+
+  <div class="ft-grid">
+    <div>
+      <span class="ft-label">( Detaily štúdia )</span>
+      <p><a href="mailto:hello@dvojbodka.sk">hello@dvojbodka.sk</a><br />Bratislava, SK</p>
+    </div>
+    <div>
+      <span class="ft-label">( Sociálne siete )</span>
+      <p>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><br />
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a><br />
+        <a href="https://behance.net/" target="_blank" rel="noopener">Behance ↗</a>
+      </p>
+    </div>
+    <nav aria-label="Navigácia">
+      <span class="ft-label">( Navigácia )</span>
+      <p>
+        <a href="#about">O nás</a><br />
+        <a href="#work">Projekty</a><br />
+        <a href="#process">Postup</a><br />
+        <a href="#pricing">Cenník</a>
+      </p>
+    </nav>
+  </div>
+
+  <div class="ft-bar">
+    <span>© {year} DVOJBODKA:</span>
+    <span>Nenechajte sa podceniť.</span>
+    <span class="ft-code" aria-hidden="true">&lt;/body&gt;&lt;/html&gt;</span>
+  </div>
+</footer>
+
+<style>
+  .ft {
+    display: block;
+    padding: 0;
+    border-top: 1px solid var(--fg, #f4f2ee);
+    background: #000;
+    font-family: var(--mo, "Fira Code", monospace);
+  }
+  .ft-mark {
+    display: block;
+    padding: 1rem 1.25rem 2.5vw;
+    font-family: var(--hd, "Montserrat", sans-serif);
+    font-weight: 900;
+    font-size: clamp(2.5rem, 12.2vw, 11rem);
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .ft-mark i {
+    font-style: normal;
+    animation: ft-blink 1s steps(1) infinite;
+  }
+  .ft-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--fg, #f4f2ee);
+  }
+  .ft-grid > * {
+    padding: 1.5rem 1.25rem;
+    border-right: 1px solid var(--fg, #f4f2ee);
+  }
+  .ft-grid > *:last-child {
+    border-right: 0;
+  }
+  .ft-label {
+    display: block;
+    font-family: var(--font-space-mono, monospace);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cc, #A7A7A7);
+  }
+  .ft-grid p {
+    margin: 0.75rem 0 0;
+  }
+  .ft a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 3px;
+  }
+  .ft a:hover {
+    background: var(--fg, #f4f2ee);
+    color: var(--bg, #141416);
+    text-decoration: line-through;
+  }
+  .ft-bar {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid var(--fg, #f4f2ee);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .ft-code {
+    font-family: var(--font-doto, monospace);
+    color: var(--mk, #daf407);
+  }
+  @keyframes ft-blink {
+    50% { opacity: 0; }
+  }
+  @media (max-width: 820px) {
+    .ft-grid { grid-template-columns: 1fr; }
+    .ft-grid > * { border-right: 0; border-bottom: 1px solid var(--fg, #f4f2ee); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ft-mark i { animation: none; }
+  }
+</style>

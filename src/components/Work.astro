@@ -1,0 +1,29 @@
+---
+const projects = [
+  { n: "01", name: "Fajnorka", type: "WEB", year: "2026", href: "https://fajnorka.sk/", label: "01 : WEB : 2026 ↗", g: "linear-gradient(135deg,#f4f2ee 0%,#2a2a2e 100%)" },
+  { n: "02", name: "Erasmus Choices", type: "WEB", year: "2026", href: "https://erasmuschoices.eu/", label: "02 : WEB : 2026 ↗", g: "linear-gradient(45deg,#2a2a2e 0%,#a7a7a7 100%)" },
+  { n: "03", name: "Projectum", type: "WEB", year: "2025", href: "https://projectum.sk/", label: "03 : WEB : 2025 ↗", g: "linear-gradient(180deg,#e8e6e2 0%,#1a1a1d 100%)" },
+  { n: "04", name: "Aterna Solutions", type: "WEB", year: "2025", href: "https://aterna-solutions.eu/", label: "04 : WEB : 2025 ↗", g: "linear-gradient(225deg,#141416 0%,#c9c7c2 100%)" },
+  { n: "05", name: "IQlogy", type: "WEB", year: "2025", href: "https://www.iqlogy.com/", label: "05 : WEB : 2025 ↗", g: "linear-gradient(90deg,#3a3a3e 0%,#f4f2ee 100%)" },
+];
+---
+<section id="work">
+  <div class="ty tl" aria-hidden="true">&lt;ul class="projekty"&gt;</div>
+  <h2 class="hd">Portfólio<i>:</i></h2>
+  <div class="wk">
+    <div id="list">
+      {projects.map((p) => (
+        <a class="row" href={p.href} target="_blank" rel="noopener" data-g={p.g} data-label={p.label}>
+          <span class="m">{p.n}</span>
+          <span class="n" data-name={p.name}>{p.name}</span>
+          <span class="m t">{p.type}</span>
+          <span class="m">{p.year}</span>
+        </a>
+      ))}
+    </div>
+    <div class="pv" id="pv">
+      <span class="m" id="pt">HOVER NA RIADOK</span>
+      <b id="pn">&nbsp;</b>
+    </div>
+  </div>
+</section>

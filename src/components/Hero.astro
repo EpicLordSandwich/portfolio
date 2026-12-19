@@ -1,0 +1,29 @@
+---
+import Magnetic from "./Magnetic.astro";
+import AntiMetalButton from "./AntiMetalButton.tsx";
+const rows = [
+  ["Weby", "Statické weby a WordPress. Rýchle a na mieru.", false],
+  ["Video", "Strih videí, reels a obsah pre sociálne siete.", true],
+  ["Grafika", "Plagáty, príspevky a vizuály pre vašu značku.", false],
+];
+---
+<header id="hero">
+  <div class="ty tl" aria-hidden="true">&lt;h1&gt; # weby / video / grafika &lt;/h1&gt;</div>
+  <h1 class="hero-h">
+    {rows.map(([word, text, outline], i) => (
+      <a class="hrow" href="#pricing">
+        <span class={`hl hd${outline ? " o" : ""}`} data-d={i % 2 === 0 ? 1 : -1}>{word}{i === 2 ? <i>:</i> : ":"}</span>
+        <span class="hnote"><span>{text}</span><span class="ar">→</span></span>
+      </a>
+    ))}
+  </h1>
+  <div class="intro">
+    <p class="lead">Dvaja študenti IT, elektrotechniky a robotiky. Robíme statické weby a WordPress, sociálne siete a grafiku. <span class="mk">Dizajn na mieru.</span></p>
+    <div class="cta"><Magnetic strength={0.25}><AntiMetalButton client:load label="Cenník:" accentFrom="#daf407" accentTo="#b8a000" /></Magnetic><a href="#work">Pozrieť projekty ↓</a></div>
+  </div>
+  <div class="meta">
+    <div><span class="m">Stack</span><p>Statický kód<br />+ vlastný admin</p></div>
+    <div><span class="m">Rýchlosť</span><p>95+ skóre<br />0 balastu</p></div>
+    <div><span class="m">Pre koho</span><p>Malé firmy<br />a značky</p></div>
+  </div>
+</header>
