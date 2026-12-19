@@ -39,3 +39,8 @@ Lighthouse po optimalizácii: mobil 99 / 100 / 100 / 100, desktop 100 / 100 / 10
 - WebGL CRT sa spúšťa až pri priblížení, vlna v hero až po prvom vykreslení, na mobile 30 fps.
 - CSS je prečistené (PurgeCSS), `public/_headers` a `vercel.json` nastavujú cache.
 - `assets-src/` sa na server nedáva (sú to originály screenshotov).
+
+## GitHub Pages
+Po každom pushi do `main` ho GitHub Actions (`.github/workflows/pages.yml`) zbuildí s `BASE_PATH=/portfolio/`
+a nasadí na https://epiclordsandwich.github.io/portfolio/. Raz treba zapnúť: Settings → Pages → Source: GitHub Actions.
+Pri vlastnej doméne netreba nič meniť, bežný `npm run build` stavia na koreň `/`.
