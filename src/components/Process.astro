@@ -1,8 +1,13 @@
+---
+import { t, type Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const p = t(lang).process;
+---
 <section id="process">
-  <div class="ty tl" aria-hidden="true">&lt;ol class="postup"&gt;</div>
-  <h2 class="hd">Ako to funguje<i>:</i></h2>
-  <div class="pr"><span class="m">Krok<br><b class="pn">#01</b></span><h3>Spoznáme váš príbeh</h3><p>Zistíme, čo vás odlišuje, komu sa chcete páčiť a čo má web dosiahnuť. Z toho vznikne štruktúra webu, obsah a smer dizajnu.</p><p class="m">( Výstup )<br>Brief · štruktúra · smer dizajnu</p></div>
-  <div class="pr"><span class="m">Krok<br><b class="pn">#02</b></span><h3>Navrhneme a postavíme</h3><p>Navrhneme dizajn, postavíme web (statický kód alebo WordPress) a pripravíme grafiku či video pre sociálne siete. Hotové časti vám priebežne ukazujeme.</p><p class="m">( Výstup )<br>Dizajn · web · admin panel · obsah</p></div>
-  <div class="pr"><span class="m">Krok<br><b class="pn">#03</b></span><h3>Pustíme to do sveta</h3><p>Web nasadíme, ukážeme vám, ako upravovať obsah, a ostaneme nablízku po spustení. Web je dlhodobý nástroj, ktorý privádza správnych klientov.</p><p class="m">( Výstup )<br>Spustenie · zaškolenie · podpora</p></div>
-  <div class="wp m"><span>( Typicky 2 – 4 týždne od briefu po spustenie )</span><span>↓ CENNÍK</span></div>
+  <div class="ty tl" aria-hidden="true" data-label={p.title}>{p.tag}</div>
+  <h2 class="hd">{p.title}<i>:</i></h2>
+  {p.steps.map(([h, txt, out], i) => (
+    <div class="pr"><span class="m">{p.step}<br /><b class="pn">#0{i + 1}</b></span><h3>{h}</h3><p>{txt}</p><p class="m">{p.out}<br />{out}</p></div>
+  ))}
+  <a class="wp m" href="#pricing"><span>{p.foot}</span><span>{p.footLink}</span></a>
 </section>

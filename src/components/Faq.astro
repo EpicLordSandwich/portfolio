@@ -1,5 +1,12 @@
+---
+import { t, type Lang } from "../i18n";
+import Sticker from "./Sticker.astro";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const f = t(lang).faq;
+---
 <section id="faq">
-  <div class="ty tl" aria-hidden="true">&lt;dl class="faq"&gt;</div>
-  <h2 class="hd">Skôr než napíšete<i>?</i></h2>
-  <div class="fq"><details><summary>S kým pracujete?</summary><p>S malými firmami, živnostníkmi, štúdiami a značkami, ktoré chcú web a vizuál lepší než konkurencia.</p></details><details><summary>Ako dlho projekt trvá?</summary><p>Statický web zvyčajne 2 až 4 týždne podľa rozsahu. Termíny si dohodneme hneď na začiatku.</p></details><details><summary>Statický web alebo WordPress?</summary><p>Statický web je najrýchlejší a najjednoduchší. S naším admin panelom si obsah upravíte sami. WordPress volíme, keď potrebujete pluginy alebo rozsiahlejší obsah.</p></details><details><summary>Čo potrebujete na začiatok?</summary><p>Vyplníte formulár nižšie alebo nám napíšete. Dohodneme krátky hovor, pošleme ponuku a po odsúhlasení začneme.</p></details><details><summary>Čo sa deje po spustení?</summary><p>Ukážeme vám, ako web spravovať, a ostaneme nablízku pre otázky a drobné úpravy. Na dlhodobú správu vieme dohodnúť balík.</p></details><details><summary>Koľko to stojí?</summary><p>Statický web od 590 €, web s admin panelom od 890 €, WordPress od 690 € a video či grafika od 90 € za kus. Presnú cenu dostanete v ponuke.</p></details></div>
+  <div class="ty tl" aria-hidden="true" data-label={f.title}>{f.tag}</div>
+  <h2 class="hd">{f.title}<i>?</i></h2>
+  <Sticker n="squiggle" r="7%" y="4.5rem" rot={9} w={5.2} a="?" />
+  <div class="fq">{f.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
 </section>

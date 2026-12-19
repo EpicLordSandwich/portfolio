@@ -1,13 +1,63 @@
 ---
-import Magnetic from "./Magnetic.astro";
+// Cenník ako konfigurátor: karty sa dajú vybrať, cena a termín sa počítajú naživo.
+// Vybraná karta dostane nálepku s fajkou.
+import { t, type Lang } from "../i18n";
+import Sticker from "./Sticker.astro";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const p = t(lang).pricing;
+const meta = { stat: { cls: "c1", price: 590, weeks: 2 }, adm: { cls: "c2", price: 890, weeks: 3 }, wp: { cls: "c3", price: 690, weeks: 3 } } as const;
+// POZOR: ceny doplnkov sú zástupné. Nastav si vlastné.
+const addons = [
+  { id: "blog", price: 140, weeks: 0.5 }, { id: "form", price: 150, weeks: 0.5 }, { id: "foto", price: 120, weeks: 1 },
+  { id: "video", price: 190, weeks: 1 }, { id: "soc", price: 120, weeks: 0, month: true },
+];
+const cur = (n: number) => lang === "sk" ? `${n}€` : `€${n}`;
 ---
-<section id="pricing">
-  <div class="ty tl" aria-hidden="true">&lt;div class="cennik"&gt;</div>
-  <h2 class="hd">Cenník<i>:</i></h2>
-  <div class="sq">
-    <div class="sqc c1"><div class="sqt"><span class="sqb m">Štart</span><span class="sqp">590€<br>od</span><p>Statický web na mieru: dizajn, responzívnosť, rýchlosť a SEO základ.</p></div><svg width="320" height="384" viewBox="0 0 320 384" fill="currentColor"><circle cx="160.5" cy="114.5" r="101.5"/><ellipse cx="160.5" cy="265.5" rx="101.5" ry="43.5"/></svg></div>
-    <div class="sqc c2"><div class="sqt"><span class="sqb m">Najčastejšie</span><span class="sqp">890€<br>od</span><p>Všetko zo statického webu plus vlastný admin panel. Obsah meníte sami, web ostane bleskový.</p></div><svg width="320" height="384" viewBox="0 0 320 384" fill="currentColor"><rect x="14" width="153" height="153"/><rect x="155" width="153" height="153"/></svg></div>
-    <div class="sqc c3"><div class="sqt"><span class="sqb m">Obsah</span><span class="sqp">90€<br>od / kus</span><p>Strih videí a reels, plagáty, príspevky na Instagram a balíky na mesiac.</p></div><svg width="320" height="384" viewBox="0 0 320 384" fill="currentColor"><path d="M148.893 157.531C154.751 151.673 164.249 151.673 170.107 157.531L267.393 254.818C273.251 260.676 273.251 270.173 267.393 276.031L218.75 324.674C186.027 357.397 132.973 357.397 100.25 324.674L51.6068 276.031C45.7489 270.173 45.7489 260.676 51.6068 254.818L148.893 157.531Z"/><path d="M148.893 99.069C154.751 93.2111 164.249 93.2111 170.107 99.069L267.393 196.356C273.251 202.213 273.251 211.711 267.393 217.569L218.75 266.212C186.027 298.935 132.973 298.935 100.25 266.212L51.6068 217.569C45.7489 211.711 45.7489 202.213 51.6068 196.356L148.893 99.069Z"/><path d="M148.893 40.6066C154.751 34.7487 164.249 34.7487 170.107 40.6066L267.393 137.893C273.251 143.751 273.251 153.249 267.393 159.106L218.75 207.75C186.027 240.473 132.973 240.473 100.25 207.75L51.6068 159.106C45.7489 153.249 45.7489 143.751 51.6068 137.893L148.893 40.6066Z"/></svg></div>
+<section id="pricing" data-weeks={p.weeks} data-lang={lang}>
+  <div class="ty tl" aria-hidden="true" data-label={p.title}>{p.tag}</div>
+  <h2 class="hd">{p.title}<i>:</i></h2>
+  <p class="lead cfg-lead">{p.lead}</p>
+
+  <form class="cfg" id="cfg">
+    <fieldset class="sq cfg-bases">
+      <legend class="sr">{p.base}</legend>
+      {p.bases.map((b, i) => { const m = meta[b.id as keyof typeof meta]; return (
+        <label class={`sqc ${m.cls}`}>
+          <input type="radio" name="base" value={b.id} data-price={m.price} data-weeks={m.weeks} data-name={b.name} checked={i === 1} />
+          <div class="sqt">
+            <span class="sqb m">{b.badge}</span>
+            <span class="sqp">{cur(m.price)}<br />{p.from}</span>
+            <p>{b.text}</p>
+          </div>
+          <span class="cfg-tick" aria-hidden="true">{p.picked}</span>
+          {m.cls === "c1" && <svg width="320" height="384" viewBox="0 0 320 384" fill="currentColor"><circle cx="160.5" cy="114.5" r="101.5"/><ellipse cx="160.5" cy="265.5" rx="101.5" ry="43.5"/></svg>}
+          {m.cls === "c2" && <svg width="320" height="384" viewBox="0 0 320 384" fill="currentColor"><rect x="14" width="153" height="153"/><rect x="155" width="153" height="153"/></svg>}
+          {m.cls === "c3" && <svg width="320" height="384" viewBox="0 0 320 384" fill="currentColor"><path d="M148.893 157.531C154.751 151.673 164.249 151.673 170.107 157.531L267.393 254.818C273.251 260.676 273.251 270.173 267.393 276.031L218.75 324.674C186.027 357.397 132.973 357.397 100.25 324.674L51.6068 276.031C45.7489 270.173 45.7489 260.676 51.6068 254.818L148.893 157.531Z"/><path d="M148.893 99.069C154.751 93.2111 164.249 93.2111 170.107 99.069L267.393 196.356C273.251 202.213 273.251 211.711 267.393 217.569L218.75 266.212C186.027 298.935 132.973 298.935 100.25 266.212L51.6068 217.569C45.7489 211.711 45.7489 202.213 51.6068 196.356L148.893 99.069Z"/><path d="M148.893 40.6066C154.751 34.7487 164.249 34.7487 170.107 40.6066L267.393 137.893C273.251 143.751 273.251 153.249 267.393 159.106L218.75 207.75C186.027 240.473 132.973 240.473 100.25 207.75L51.6068 159.106C45.7489 153.249 45.7489 143.751 51.6068 137.893L148.893 40.6066Z"/></svg>}
+        </label>
+      ); })}
+    </fieldset>
+
+    <fieldset class="cfg-add">
+      <legend class="m">{p.addons}</legend>
+      <div class="chips">
+        {addons.map((a) => (
+          <label>
+            <input type="checkbox" name="add" value={a.id} data-price={a.price} data-weeks={a.weeks} data-name={p.addonNames[a.id]} />
+            <span>{p.addonNames[a.id]} <b>+{cur(a.price)}{a.month ? " " + p.month : ""}</b></span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+
+    <div class="cfg-sum" id="cfg-sum">
+      <div><span class="m">{p.total}</span><b id="cfg-price">{cur(890)}</b></div>
+      <div><span class="m">{p.term}</span><b id="cfg-weeks">3 – 5 {p.weeks}</b></div>
+      <span class="go-w"><a class="btn" href="#contact" id="cfg-go">{p.go}</a><Sticker n="arrow-right" x="-2.2rem" y="-4.6rem" rot={38} w={4.4} a="-->" cls="pt" /></span>
+    </div>
+  </form>
+
+  <div class="adm">
+    <div><span class="m">{p.admKicker}</span><h3><span class="mk">{p.adm1}</span><br /><span class="mk">{p.adm2}</span></h3></div>
+    <a class="btn" href="#contact">{p.admCta}</a>
   </div>
-  <div class="adm"><div><span class="m">Naša výhoda</span><h3><span class="mk">Admin panel,</span><br><span class="mk">ktorý nespomalí web.</span></h3></div><a class="btn" href="mailto:hello@dvojbodka.sk">Ukážeme vám ho →</a></div>
 </section>

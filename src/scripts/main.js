@@ -14,94 +14,65 @@ function scramble(el, txt) {
   }, 30);
 }
 
-// portfolio hover: scramble + preview panel
-const pn = $("pn"), pt = $("pt"), pv = $("pv");
-document.querySelectorAll("#list .row").forEach((a) => {
-  const n = a.querySelector(".n"), name = n.dataset.name;
-  a.addEventListener("mouseenter", () => {
-    scramble(n, name); scramble(pn, name);
-    pt.textContent = a.dataset.label; pv.style.background = a.dataset.g;
+// portfolio: rozsypané písmená na názve projektu
+if (!calm && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.querySelectorAll(".proj-name span[data-name]").forEach((n) => {
+    const name = n.dataset.name;
+    n.closest(".proj").addEventListener("mouseenter", () => scramble(n, name));
   });
-});
+}
 
-// binary grid: random pixel flips that revert
+// binárna mriežka (KREATIVNE v ASCII kódoch) na canvase: 648 buniek bez 648 DOM prvkov
 const bin = $("bin");
-if (bin && !calm) {
-  const cl = [...bin.children], ex = [];
-  let vis = true;
-  new IntersectionObserver((e) => { vis = e.some((x) => x.isIntersecting); }).observe(bin);
-  setInterval(() => {
-    if (!vis || document.hidden) return;
-    const now = Date.now();
-    for (let k = 0; k < 12; k++) {
-      const i = Math.floor(Math.random() * cl.length);
-      if (!ex[i]) { ex[i] = now + 1200 + Math.random() * 4500; cl[i].classList.toggle("on"); }
-    }
-    for (let i = 0; i < cl.length; i++) if (ex[i] && ex[i] < now) { ex[i] = 0; cl[i].classList.toggle("on"); }
-  }, 100);
+if (bin) {
+  const rows = bin.dataset.rows.split(","), C = 72, R = rows.length, x = bin.getContext("2d");
+  const st = new Uint8Array(C * R), ex = new Float64Array(C * R);
+  rows.forEach((b, r) => { for (let c = 0; c < C; c++) st[r * C + c] = b[c % 8] === "1" ? 1 : 0; });
+  let cw = 0, vis = false, col = "#c5fa04", line = "rgba(128,128,128,.3)";
+  const size = () => { const w = bin.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2); cw = w / C; bin.width = Math.round(w * dpr); bin.height = Math.round(cw * R * dpr); bin.style.height = cw * R + "px"; x.setTransform(dpr, 0, 0, dpr, 0, 0); col = getComputedStyle(document.documentElement).getPropertyValue("--mk").trim() || col; paint(); };
+  const paint = () => { x.clearRect(0, 0, bin.width, bin.height); x.fillStyle = col; for (let i = 0; i < C * R; i++) if (st[i]) x.fillRect((i % C) * cw, Math.floor(i / C) * cw, cw, cw);
+    x.strokeStyle = line; x.lineWidth = 1; x.beginPath(); for (let c = 1; c < C; c++) { x.moveTo(c * cw + .5, 0); x.lineTo(c * cw + .5, cw * R); } for (let r = 1; r < R; r++) { x.moveTo(0, r * cw + .5); x.lineTo(cw * C, r * cw + .5); } x.stroke(); };
+  new ResizeObserver(size).observe(bin);
+  new MutationObserver(size).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (!calm) {
+    new IntersectionObserver((e) => { vis = e.some((y) => y.isIntersecting); }).observe(bin);
+    setInterval(() => {
+      if (!vis || document.hidden) return;
+      const now = Date.now();
+      for (let k = 0; k < 12; k++) { const i = Math.floor(Math.random() * st.length); if (!ex[i]) { ex[i] = now + 1200 + Math.random() * 4500; st[i] ^= 1; } }
+      for (let i = 0; i < st.length; i++) if (ex[i] && ex[i] < now) { ex[i] = 0; st[i] ^= 1; }
+      paint();
+    }, 100);
+  }
 }
 
-// scroll: headline shift, ruler, active nav link
+// scroll: posun nadpisov, pravítko, aktívna kapitola v navigácii aj v bočnom indexe (so scramble)
 const hl = document.querySelectorAll(".hl"), nl = document.querySelectorAll("nav a.t");
-const ids = ["hero", "about", "work", "process", "pricing", "faq", "contact"];
-const ri = $("ri"), rp = $("rp"), rul = $("rul"), rticks = $("rul-ticks");
-let busy = false;
-let ticksBuilt = false;
-function buildTicks() {
-  if (!rticks || !rul) return;
-  rticks.innerHTML = "";
-  const h = rul.clientHeight;
-  for (let i = 0; i <= 100; i += 5) {
-    const t = document.createElement("div");
-    t.style.position = "absolute";
-    t.style.right = "0";
-    t.style.top = (i / 100 * h) + "px";
-    t.style.height = "1px";
-    t.style.background = "var(--fg)";
-    t.style.opacity = "0.45";
-    if (i % 10 === 0) {
-      t.style.width = "1.25rem";
-      const n = document.createElement("span");
-      n.textContent = i;
-      n.style.position = "absolute";
-      n.style.right = "1.75rem";
-      n.style.top = "-0.35rem";
-      n.style.font = "500 0.625rem var(--mo)";
-      n.style.color = "var(--fg)";
-      n.style.opacity = "0.6";
-      t.appendChild(n);
-    } else {
-      t.style.width = "0.625rem";
-    }
-    rticks.appendChild(t);
-  }
-  ticksBuilt = true;
-}
+const rail = $("rail"), secs = rail ? JSON.parse(rail.dataset.secs) : [];
+const ids = secs.length ? secs.map((s) => s[0]) : ["hero", "work", "process", "pricing", "about", "contact"];
+const ri = $("ri"), rp = $("rp"), rul = $("rul");
+let busy = false, cur = -1;
 function sync() {
   busy = false;
   const y = scrollY, h = document.documentElement.scrollHeight - innerHeight, q = h > 0 ? Math.min(1, y / h) : 0;
-  if (y < innerHeight * 1.5) hl.forEach((e) => { e.style.transform = `translate3d(${e.dataset.d * y * 0.18}px,0,0)`; });
-  if (!ticksBuilt) buildTicks();
-  ri.style.top = q * (rul.clientHeight - 2) + "px";
-  rp.textContent = String(Math.round(q * 100)).padStart(3, "0") + "%";
+  if (y < innerHeight * 1.5) hl.forEach((e) => { e.style.transform = `translate3d(${e.dataset.d * Math.min(y * 0.08, 40)}px,0,0)`; });
+  if (ri) { ri.style.top = q * (rul.clientHeight - 2) + "px"; rp.textContent = String(Math.round(q * 100)).padStart(3, "0") + "%"; }
   let a = 0;
-  ids.forEach((id, i) => { if ($(id).getBoundingClientRect().top < innerHeight * 0.4) a = i; });
+  ids.forEach((id, i) => { const el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) a = i; });
   nl.forEach((e) => e.classList.toggle("on", e.getAttribute("href") === "#" + ids[a]));
+  document.querySelectorAll(".lang-sw").forEach((l) => { l.href = l.dataset.href + "#" + ids[a]; });
+  if (rail && a !== cur) {
+    cur = a; const t = $("rail-t"), txt = secs[a][1].toUpperCase();
+    calm ? (t.textContent = txt) : scramble(t, txt);
+    $("rail-n").textContent = String(a + 1).padStart(2, "0") + " / " + String(secs.length).padStart(2, "0");
+    $("rail-next").innerHTML = ""; secs.slice(a + 1, a + 5).forEach(([, l]) => { const li = document.createElement("li"); li.textContent = l; $("rail-next").appendChild(li); });
+  }
 }
 addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(sync); } }, { passive: true });
-addEventListener("resize", () => { ticksBuilt = false; sync(); });
+addEventListener("resize", sync);
 sync();
-
-// custom square cursor
-if (matchMedia("(pointer:fine)").matches) {
-  const c = $("cur");
-  document.body.classList.add("cc");
-  addEventListener("mousemove", (e) => {
-    c.style.transform = `translate(${e.clientX}px,${e.clientY}px)`;
-    c.classList.toggle("g", !!e.target.closest("a,.cell"));
-  });
-}
 
 // clock
 const tick = () => { try { $("clk").textContent = new Date().toLocaleTimeString("sk-SK", { timeZone: "Europe/Bratislava", hour: "2-digit", minute: "2-digit" }) + " : BA"; } catch (e) {} };
 tick(); setInterval(tick, 10000);
+

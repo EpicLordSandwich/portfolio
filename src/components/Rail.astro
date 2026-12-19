@@ -1,0 +1,13 @@
+---
+// Pravý okraj: index kapitol. Veľký názov aktuálnej sekcie sa pri zmene „rozsype“ (scramble), dole sú ďalšie kapitoly.
+import { t, type Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const d = t(lang);
+const secs = [["hero", lang === "sk" ? "Úvod" : "Intro"], ["work", d.work.title], ["process", d.process.title], ["pricing", d.pricing.title], ["about", d.about.title], ["faq", d.faq.title], ["contact", d.contact.title]];
+---
+<aside class="rail" id="rail" aria-hidden="true" data-secs={JSON.stringify(secs)}>
+  <span class="rail-k m">Kreatívne médiá</span>
+  <b class="rail-t hd" id="rail-t">{secs[0][1]}</b>
+  <span class="rail-n m" id="rail-n">01 / {String(secs.length).padStart(2, "0")}</span>
+  <ol class="rail-next" id="rail-next">{secs.slice(1, 5).map(([, l]) => <li>{l}</li>)}</ol>
+</aside>

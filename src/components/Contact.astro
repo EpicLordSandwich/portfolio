@@ -1,23 +1,24 @@
 ---
-import AntiMetalButton from "./AntiMetalButton.tsx";
-import Magnetic from "./Magnetic.astro";
-const links = [["Instagram", "https://instagram.com/"], ["E-mail", "mailto:hello@dvojbodka.sk"], ["Behance", "https://behance.net/"], ["TikTok", "https://tiktok.com/"]];
+import { t, type Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const c = t(lang).contact;
+const links = [["Instagram", "https://instagram.com/"], ["E-mail", "mailto:hello@kreativnemedia.sk"], ["Behance", "https://behance.net/"], ["TikTok", "https://tiktok.com/"]];
 ---
-<section id="contact">
-  <div class="ty tl" aria-hidden="true">&lt;form action="kontakt"&gt;</div>
-  <h2 class="hd">Napíšte nám<i>_</i></h2>
+<section id="contact" data-open={c.opening} data-subj={c.subject} data-l={JSON.stringify([c.name, c.email, c.need])}>
+  <div class="ty tl" aria-hidden="true" data-label={c.title}>{c.tag}</div>
+  <h2 class="hd">{c.title}<i>_</i></h2>
   <form id="cf" class="fm">
-    <div class="fr"><label class="m" for="fn">Meno</label><input id="fn" name="n" required autocomplete="name"></div>
-    <div class="fr"><label class="m" for="fe">E-mail</label><input id="fe" name="e" type="email" spellcheck="false" required autocomplete="email"></div>
-    <fieldset class="fr w"><legend class="m">Čo potrebujete</legend><div class="chips"><label><input type="radio" name="t" value="Statický web" checked><span>Statický web</span></label><label><input type="radio" name="t" value="Web + admin panel"><span>Web + admin panel</span></label><label><input type="radio" name="t" value="WordPress"><span>WordPress</span></label><label><input type="radio" name="t" value="Video a grafika"><span>Video a grafika</span></label></div></fieldset>
-    <div class="fr w"><label class="m" for="fb">Rozpočet</label><select id="fb" name="b"><option>do 500 €</option><option>500 – 1 000 €</option><option>1 000 – 2 500 €</option><option>nad 2 500 €</option><option>zatiaľ neviem</option></select></div>
-    <div class="fr w"><label class="m" for="fm">Správa</label><textarea id="fm" name="m" rows="5" required placeholder="Povedzte nám pár viet o projekte…"></textarea></div>
-    <div class="fs w"><Magnetic strength={0.25}><AntiMetalButton client:load label="Odoslať:" accentFrom="#daf407" accentTo="#b8a000" /></Magnetic><span class="m" id="st" role="status"></span></div>
+    <div class="fr"><label class="m" for="fn">{c.name}</label><input id="fn" name="n" required autocomplete="name"></div>
+    <div class="fr"><label class="m" for="fe">{c.email}</label><input id="fe" name="e" type="email" spellcheck="false" required autocomplete="email"></div>
+    <fieldset class="fr w"><legend class="m">{c.need}</legend><div class="chips">{c.types.map((ty, i) => <label><input type="radio" name="t" value={ty} checked={i === 0}><span>{ty}</span></label>)}</div></fieldset>
+    <div class="fr w"><label class="m" for="fm">{c.message}</label><textarea id="fm" name="m" rows="5" required placeholder={c.placeholder}></textarea></div>
+    <div class="fs w"><button class="btn" type="submit">{c.send}</button><span class="m" id="st" role="status"></span></div>
   </form>
   <div id="flip">
     {links.map(([name, href]) => (
       <a class="fl hd" href={href}>
-        <div><span>{name}</span><span class="arrow">↗</span></div>
+        <div>{[...name + ":"].map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}</div>
+        <div aria-hidden="true">{[...name + ":"].map((ch, i) => <span style={`--i:${i}`}>{ch}</span>)}</div>
       </a>
     ))}
   </div>

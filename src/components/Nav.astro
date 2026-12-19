@@ -1,12 +1,16 @@
 ---
-import Magnetic from "./Magnetic.astro";
-import CodeButton from "./CodeButton.tsx";
+import { t, type Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const n = t(lang).nav;
 ---
-<nav><b translate="no">DVOJBODKA<span class="blink">:</span></b><a class="t" href="#about">[ O nás ]</a><a class="t" href="#work">[ Projekty ]</a><a class="t" href="#process">[ Postup ]</a><a class="t" href="#pricing">[ Cenník ]</a><a class="t" href="#contact">[ Kontakt ]</a><span class="sp"></span><Magnetic strength={0.25}><CodeButton client:load label="Napíš nám:" href="#contact" /></Magnetic></nav>
-<style>
-  .blink { animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .blink { animation: none; } }
-  nav { align-items: center; overflow: visible; }
-  nav > .magnetic { display: flex; align-items: center; margin-right: 1.25rem; }
-</style>
+<nav aria-label={lang === "sk" ? "Hlavná navigácia" : "Main navigation"}>
+  <a class="brand" href={lang === "sk" ? "/" : "/en/"} translate="no" aria-label="Kreatívne médiá">
+    <svg class="logo" viewBox="0 0 552 352" aria-hidden="true"><path fill="#0a0a0a" d="M119.9 351C119.9 258.8 157.3 168.7 222.4 103.5 287.6 38.3 377.8 1 470 1V179.6C424.8 179.6 380.6 197.8 348.7 229.8 316.8 261.7 298.5 305.9 298.5 351Z"/><path fill="#f4f6fc" d="M551.6 351C551.6 200.9 426.1 75.4 276 75.4 125.9 75.4.4 200.9.4 351H153.4C153.4 284.3 209.2 228.4 276 228.4 342.8 228.4 398.6 284.3 398.6 351Z"/></svg>
+    <b>KREATÍVNE MÉDIÁ</b>
+  </a>
+  <a class="t" href="#work">{n.work}</a><a class="t" href="#process">{n.process}</a><a class="t" href="#pricing">{n.pricing}</a><a class="t" href="#about">{n.about}</a><a class="t" href="#contact">{n.contact}</a>
+  <span class="sp"></span>
+  <a class="tg lang-sw" href={n.otherHref} data-href={n.otherHref} hreflang={lang === "sk" ? "en" : "sk"} aria-label={`${n.other} – ${n.otherLabel}`}>{n.other}</a>
+  <button class="th" type="button" id="th" aria-label={`${n.dark} / ${n.light} – ${n.theme}`}><span class="t-d">{n.dark}</span><i>/</i><span class="t-l">{n.light}</span></button>
+  <a class="cta2" href="#contact">{n.write}</a>
+</nav>

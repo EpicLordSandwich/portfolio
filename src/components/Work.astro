@@ -1,29 +1,99 @@
 ---
-const projects = [
-  { n: "01", name: "Fajnorka", type: "WEB", year: "2026", href: "https://fajnorka.sk/", label: "01 : WEB : 2026 ↗", g: "linear-gradient(135deg,#f4f2ee 0%,#2a2a2e 100%)" },
-  { n: "02", name: "Erasmus Choices", type: "WEB", year: "2026", href: "https://erasmuschoices.eu/", label: "02 : WEB : 2026 ↗", g: "linear-gradient(45deg,#2a2a2e 0%,#a7a7a7 100%)" },
-  { n: "03", name: "Projectum", type: "WEB", year: "2025", href: "https://projectum.sk/", label: "03 : WEB : 2025 ↗", g: "linear-gradient(180deg,#e8e6e2 0%,#1a1a1d 100%)" },
-  { n: "04", name: "Aterna Solutions", type: "WEB", year: "2025", href: "https://aterna-solutions.eu/", label: "04 : WEB : 2025 ↗", g: "linear-gradient(225deg,#141416 0%,#c9c7c2 100%)" },
-  { n: "05", name: "IQlogy", type: "WEB", year: "2025", href: "https://www.iqlogy.com/", label: "05 : WEB : 2025 ↗", g: "linear-gradient(90deg,#3a3a3e 0%,#f4f2ee 100%)" },
+// Portfólio: Fajnorka ako case study s overenými číslami, ostatné projekty kompaktne.
+// Snímky sú vo farbe, bez prechodu.
+import { t, type Lang } from "../i18n";
+import Sticker from "./Sticker.astro";
+import Agv from "./Agv.astro";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const w = t(lang).work;
+const fShots = ["fajnorka-1", "fajnorka-uchadzac-2", "fajnorka-cisla", "fajnorka-student-3", "fajnorka-uchadzac-faq", "fajnorka-kontakt-form", "fajnorka-footer"];
+const others = [
+  { name: "Erasmus Choices", url: "https://erasmuschoices.eu/", shots: ["erasmus-1", "erasmus-partners", "erasmus-about-1", "erasmus-about-2", "erasmus-footer"], alts: w.alts.erasmus },
+  { name: "Aterna Solutions", url: "https://aterna-solutions.eu/", shots: ["aterna-1", "aterna-2", "aterna-3"], alts: w.alts.aterna },
+  { name: "Projectum", url: "https://projectum.sk/", shots: ["projectum-1"], alts: w.alts.projectum },
 ];
+const reels = [1_600_000, 300_000, 150_000, 75_000];
+const fmt = (n: number) => n >= 1e6 ? (lang === "sk" ? (n / 1e6).toLocaleString("sk-SK") + " mil." : n / 1e6 + "M") : (n / 1000) + (lang === "sk" ? " tis." : "k");
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 ---
 <section id="work">
-  <div class="ty tl" aria-hidden="true">&lt;ul class="projekty"&gt;</div>
-  <h2 class="hd">Portfólio<i>:</i></h2>
-  <div class="wk">
-    <div id="list">
-      {projects.map((p) => (
-        <a class="row" href={p.href} target="_blank" rel="noopener" data-g={p.g} data-label={p.label}>
-          <span class="m">{p.n}</span>
-          <span class="n" data-name={p.name}>{p.name}</span>
-          <span class="m t">{p.type}</span>
-          <span class="m">{p.year}</span>
-        </a>
+  <div class="ty tl" aria-hidden="true" data-label={w.title}>{w.tag}</div>
+  <h2 class="hd"><Sticker n="hash-b" rot={-7} w={3.4} a="#" cls="inl" />{w.title}<i>:</i></h2>
+  <p class="wnote m">{w.note}</p>
+
+  <article class="case proj">
+    <div class="case-head">
+      <span class="m">{w.fajnorka.kicker}</span>
+      <h3 class="proj-name hd"><span data-name="Fajnorka">Fajnorka</span></h3>
+      <a class="plink m" href="https://fajnorka.sk/" target="_blank" rel="noopener">fajnorka.sk ↗</a>
+    </div>
+
+    <div class="proj-media">
+      <div class="proof shot"><span class="cm" aria-hidden="true"></span>
+        <img class="pc" src={`/work/${fShots[0]}.webp`} srcset={`/work/${fShots[0]}-sm.webp 360w, /work/${fShots[0]}.webp 1200w`} sizes="(max-width: 820px) 92vw, 56vw" alt={w.alts.fajnorka[0]} width="1200" height="750" loading="lazy" decoding="async" />
+      </div>
+      <ul class="thumbs" aria-label={`${w.more}: Fajnorka`}>
+        {fShots.map((f, j) => (
+          <li><button type="button" class:list={["thumb", { on: j === 0 }]} data-file={f} data-alt={w.alts.fajnorka[j]} aria-label={w.alts.fajnorka[j]} aria-current={j === 0 ? "true" : "false"}>
+            <img src={`/work/${f}-sm.webp`} alt="" width="360" height="225" loading="lazy" decoding="async" /></button></li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="case-cols">
+      <div><span class="m">( {w.problem} )</span><p>{w.fajnorka.problem}</p></div>
+      <div><span class="m">( {w.solution} )</span><p>{w.fajnorka.solution}</p></div>
+    </div>
+
+    <div class="case-stats">
+      <span class="m cs-l">( {w.numbers} )</span>
+      {w.fajnorka.stats.map(([big, txt], i) => (
+        <div class:list={["cs", { aw: i === 1 }]}>
+          <b class="big">{big}</b><p>{txt}</p>
+          {i === 2 && <Sticker n="arrow-diag" r="1.2rem" y="-1rem" rot={10} w={2.8} a="/^" d={500} />}
+        </div>
       ))}
     </div>
-    <div class="pv" id="pv">
-      <span class="m" id="pt">HOVER NA RIADOK</span>
-      <b id="pn">&nbsp;</b>
+
+    <div class="reels">
+      <span class="m">{w.reelsTitle}</span>
+      <ol>
+        {reels.map((v, i) => (
+          <li style={`--v:${(v / reels[0]) * 100}%`}><span class="m">#{i + 1}</span><i></i><b>{fmt(v)}</b></li>
+        ))}
+      </ol>
+      <p class="m">{w.reelsNote}</p>
     </div>
-  </div>
+
+    <p class="src m">{w.source} <a href={w.sourceHref} target="_blank" rel="noopener">{w.sourceLink}</a></p>
+    <ul class="tags">{w.fajnorka.tags.map((tg) => <li class="m">{tg}</li>)}</ul>
+  </article>
+
+
+  {others.map((p, i) => (
+    <article class="proj mini">
+      <div class="proj-info">
+        <span class="m">{w.others[i].kicker}</span>
+        <h3 class="proj-name hd"><span data-name={p.name}>{p.name}</span></h3>
+        <p>{w.others[i].text}</p>
+        <ul class="tags">{w.others[i].tags.map((tg) => <li class="m">{tg}</li>)}</ul>
+        <a class="plink m" href={p.url} target="_blank" rel="noopener">{host(p.url)} ↗</a>
+      </div>
+      <div class="proj-media">
+        <div class="proof shot"><span class="cm" aria-hidden="true"></span>
+          <img class="pc" src={`/work/${p.shots[0]}.webp`} srcset={`/work/${p.shots[0]}-sm.webp 360w, /work/${p.shots[0]}.webp 1200w`} sizes="(max-width: 820px) 92vw, 40vw" alt={p.alts[0]} width="1200" height="750" loading="lazy" decoding="async" />
+        </div>
+        {p.shots.length > 1 && (
+          <ul class="thumbs" aria-label={`${w.more}: ${p.name}`}>
+            {p.shots.map((f, j) => (
+              <li><button type="button" class:list={["thumb", { on: j === 0 }]} data-file={f} data-alt={p.alts[j]} aria-label={p.alts[j]} aria-current={j === 0 ? "true" : "false"}>
+                <img src={`/work/${f}-sm.webp`} alt="" width="360" height="225" loading="lazy" decoding="async" /></button></li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </article>
+  ))}
+
+  <Agv lang={lang} />
 </section>

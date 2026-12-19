@@ -1,11 +1,10 @@
+/* Prečistené PurgeCSS (nepoužívané pravidlá odstránené). Originál: git história. */
 /* Rytmus a usporiadanie: viac priestoru, menej vecí naraz */
 :root{--sp:clamp(4rem,10vw,10rem);--gp:clamp(1.75rem,4.5vw,4rem)}
 section{border-bottom:0;padding-top:var(--sp)}
-.sh{border-top:1px solid var(--fg);border-bottom:0;padding-block:1rem}
 .ty.tl{border-bottom:0;min-height:0;padding:var(--gp) 1.25rem 0}
 h2{border-bottom:0;font-size:clamp(2.2rem,6.2vw,6rem);line-height:1;max-width:18ch;padding:calc(var(--gp)*.5) 1.25rem var(--gp)}
 h2 i{animation:none}
-#idx{display:none}
 /* hero */
 #hero{border-bottom:0;padding-bottom:var(--sp)}
 .top{border-bottom:0;padding-block:1.25rem}
@@ -14,7 +13,6 @@ h2 i{animation:none}
 .lead{margin:0;max-width:52ch;font-size:clamp(0.875rem,1.4vw,1.0625rem);line-height:1.8}
 .intro .cta{border:0;padding:0;justify-content:flex-end;align-items:center;gap:1.75rem}
 .meta{grid-template-columns:repeat(3,1fr);margin-top:var(--gp);border-top:1px solid var(--fg)}
-.mq div{animation-duration:70s}
 /* o nás: pod sebou */
 .about{grid-template-columns:1fr;gap:0;border-bottom:0}
 .about>div{padding:var(--gp) 1.25rem}
@@ -25,10 +23,7 @@ h2 i{animation:none}
 .binw{margin-top:var(--gp);border-top:1px solid var(--fg)}
 .cells{margin-top:var(--gp)}
 .cell{min-height:0;gap:0.875rem;padding:var(--gp) 1.25rem calc(var(--gp)*.7)}
-#about .sh+.cells,#about .sh+.ty+.cells{grid-template-columns:repeat(2,1fr);margin-top:0}
-#about .cells+.sh{margin-top:var(--sp)}
 /* projekty, postup, cenník, faq */
-.row{padding-block:clamp(1.375rem,3vw,2.25rem)}
 .pr{padding:clamp(2rem,4.5vw,4rem) 1.25rem;gap:clamp(1rem,3vw,3rem)}
 #process h2+.pr{border-top:1px solid var(--fg)}
 .sq{padding:var(--gp) 1.25rem;gap:clamp(1rem,2.5vw,2rem);border-bottom:0}
@@ -37,11 +32,12 @@ h2 i{animation:none}
 /* kontakt */
 #flip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--gp);border-top:1px solid var(--fg)}
 .fl{width:auto;font-size:clamp(2rem,6vw,5.5rem)}
-@media(max-width:820px){.intro{grid-template-columns:1fr}.intro .cta{justify-content:flex-start}.meta,.about>.stats{grid-template-columns:1fr}.meta>div,.stats>div{border-right:0;border-bottom:1px solid var(--fg)}#about .sh+.cells,#about .sh+.ty+.cells,#flip{grid-template-columns:1fr}}
+.crt{margin-top:var(--sp)}
+@media(max-width:820px){.intro{grid-template-columns:1fr}.intro .cta{justify-content:flex-start}.meta,.about>.stats{grid-template-columns:1fr}.meta>div,.stats>div{border-right:0;border-bottom:1px solid var(--fg)}#flip{grid-template-columns:1fr}}
 
 /* pozadie: matný šedo-biely gradient (fixná vrstva, nezaťažuje scroll) */
 html{background:#1c1c1f}
-html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62.5rem 40rem at 12% -6%,rgba(255,255,255,.12),transparent 62%),radial-gradient(56.25rem 43.75rem at 92% 45%,rgba(190,190,196,.09),transparent 60%),linear-gradient(172deg,#2b2b2f 0%,#212124 38%,#18181a 68%,#242427 100%),radial-gradient(circle,rgba(255,255,255,.04) 0.5px,transparent 0.5px);background-size:auto,auto,auto,12px 12px}
+html::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(62.5rem 40rem at 12% -6%,rgba(255,255,255,.12),transparent 62%),radial-gradient(56.25rem 43.75rem at 92% 45%,rgba(190,190,196,.09),transparent 60%),linear-gradient(172deg,#2b2b2f 0%,#212124 38%,#18181a 68%,#242427 100%)}
 body{background:none}
 /* proporcie: obsah v strednom stĺpci, menšie rozostupy a písmo */
 :root{--sp:clamp(3rem,6vw,6rem);--gp:clamp(1.5rem,3vw,2.75rem)}
@@ -62,13 +58,12 @@ h2{font-size:clamp(2rem,5vw,4.5rem)}
 
 /* skalovanie: všetko v rem, koreň rastie s okrajom okna (16px pri 1440px, max 28px) */
 html{font-size:clamp(16px,1.111vw,28px);color-scheme:dark}
-a,button,.cell,.row{touch-action:manipulation}
-:focus-visible{outline:3px solid var(--mk);outline-offset:3px}
+a,button,.cell{touch-action:manipulation}
 .skip{position:absolute;left:-9999px;top:0;z-index:300;background:var(--mk);color:#0a0a0a;padding:.75rem 1rem}.skip:focus{left:0}
 h1,h2{text-wrap:balance}
 .sqc svg{width:100%;height:100%}
 
-/* ===== DVOJBODKA design language (pozri design-language/DESIGN.md) ===== */
+/* ===== KREATÍVNE MÉDIÁ design language (pozri design-language/DESIGN.md) ===== */
 :root{--ink:#141416;--concrete:#A7A7A7;--paper:#F4F2EE;--signal:#DAF407;
   --t-label:.75rem;--t-ui:.875rem;--t-body:.9375rem;--t-lead:1.0625rem;--t-h3:clamp(1.25rem,2vw,1.75rem);--t-h2:clamp(2rem,5vw,4.5rem);--t-display:clamp(3rem,9vw,8rem)}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -83,31 +78,54 @@ nav a{font-size:var(--t-ui);letter-spacing:.05em}
 h2{line-height:1.1}
 .pr h3,.cell h3{line-height:1.15}
 p{text-wrap:pretty}
-.big,.sqp,.pn,#clk,#rp,.row .m{font-variant-numeric:tabular-nums}
-.fm input:not([type=radio]),.fm select,.fm textarea{font-size:1rem}
+.big,.sqp,.pn,#clk,#rp{font-variant-numeric:tabular-nums}
+.fm input:not([type=radio]),.fm textarea{font-size:1rem}
 /* sekcie: jedna tenká čiara namiesto štítkov s číslami */
 section{border-top:1px solid var(--fg)}
 #hero{padding-top:var(--gp)}
 .ty.tl{padding-top:0}
 section>.ty.tl{padding-top:var(--gp)}
 
-/* CRT warp: hned pod navbarom, bez medzery */
-.crt{padding-top:0!important;border-top:0!important}
+/* sekcia na ostrej žltej (Postup): premenné sa v nej obrátia, takže čiary, hover a text sa prepočítajú samé */
+#process{--fg:#0a0a0a;--bg:var(--mk);--cc:#2b2b2b;background:var(--mk);color:#0a0a0a;padding-bottom:var(--sp)}
+#process .pn{color:#0a0a0a}
+#process .pr:hover .pn{color:var(--bg)}
+#process .ty.typing::after{background:#0a0a0a}
 
-/* Content wrap: max-width for wide monitors, centered */
-.content-wrap { max-width: 75rem; margin-inline: auto; width: 100%; }
+/* ---------- Portfólio (halftone) ---------- */
+.wnote{padding:0 1.25rem var(--gp);color:var(--cc)}
+.proj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gp);padding:var(--gp) 1.25rem;border-top:1px solid var(--fg)}
+.proj-info{grid-column:1/5;display:flex;flex-direction:column;gap:1rem;padding-right:1rem}
+.proj-info>.m{color:var(--cc)}
+.proj-name{font-size:clamp(1.8rem,3vw,3.2rem);text-transform:uppercase;letter-spacing:-.04em;line-height:1;margin:0}
+.proj-name span{display:inline-block;min-width:1ch}
+.proj-info p{max-width:44ch;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0;padding:0}
+.tags li{border:1px solid var(--fg);padding:.35rem .5rem;line-height:1}
+.plink{margin-top:auto;align-self:start}
+.proj-media{grid-column:5/13}
 
-/* Dimension lines: thin vertical guides at content edges (technical drawing feel) */
-.content-wrap { position: relative; }
-.content-wrap::before, .content-wrap::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: var(--fg);
-  opacity: 0.15;
-  pointer-events: none;
+.shot{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:1px solid var(--fg);background:#f4f2ee;overflow:hidden;cursor:pointer}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot img{opacity:0;transition:opacity .25s steps(4)}
+.shot.on img{opacity:1}
+@media(hover:hover) and (pointer:fine){.shot:hover img{opacity:1}}
+@supports not ((mask-image:url("")) or (-webkit-mask-image:url(""))){.shot img{opacity:1}}
+
+.thumbs{display:flex;gap:.5rem;list-style:none;margin:.75rem 0 0;padding:0;overflow-x:auto}
+.thumb{display:block;width:7.5rem;padding:0;border:1px solid var(--fg);background:#1c1c1f;cursor:pointer;opacity:.5}
+.thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;filter:grayscale(1)}
+.thumb:hover,.thumb.on{opacity:1}
+.thumb.on{outline:3px solid var(--mk);outline-offset:-3px}
+.thumb.on img{filter:none}
+
+/* ---------- Odkazy na siete: zvislá čiara medzi stĺpcami ---------- */
+#flip .fl{border-right:1px solid var(--fg)}
+#flip .fl:nth-child(2n){border-right:0}
+
+@media(max-width:820px){
+.proj{grid-template-columns:1fr;row-gap:1.25rem}
+.proj-info,.proj-media{grid-column:1/-1}
+.proj-info{padding-right:0}
+#flip .fl{border-right:0}
 }
-.content-wrap::before { left: 0; }
-.content-wrap::after { right: 0; }

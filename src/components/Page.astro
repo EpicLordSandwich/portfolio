@@ -1,0 +1,38 @@
+---
+import Base from "../layouts/Base.astro";
+import Chrome from "./Chrome.astro";
+import Nav from "./Nav.astro";
+import Proof from "./Proof.astro";
+import Hero from "./Hero.astro";
+import About from "./About.astro";
+import Work from "./Work.astro";
+import Process from "./Process.astro";
+import Pricing from "./Pricing.astro";
+import Faq from "./Faq.astro";
+import Contact from "./Contact.astro";
+import Crt from "./Crt.astro";
+import Rail from "./Rail.astro";
+import Footer from "./Footer.astro";
+import type { Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+---
+<Base lang={lang}>
+  <canvas id="roj" aria-hidden="true"></canvas>
+  <div class="page">
+    <Chrome />
+    <Rail lang={lang} />
+    <Nav lang={lang} />
+    <main id="main">
+      <Proof lang={lang} />
+      <Hero lang={lang} />
+      <Work lang={lang} />
+      <Process lang={lang} />
+      <Pricing lang={lang} />
+      <About lang={lang} />
+      <Faq lang={lang} />
+      <Contact lang={lang} />
+      <Crt />
+    </main>
+  </div>
+  <Footer lang={lang} />
+</Base>

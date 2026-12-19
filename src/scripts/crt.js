@@ -1,4 +1,4 @@
-(function(){
+(function(){var host=document.getElementById("crt");if(!host)return;var go=function(){(function(){
 var el=document.getElementById("crt"),cv=document.createElement("canvas");
 cv.style.cssText="position:absolute;inset:0;width:100%;height:100%;display:block";el.appendChild(cv);
 var gl=cv.getContext("webgl2",{antialias:false});if(!gl)return;
@@ -53,3 +53,5 @@ addEventListener("pointerdown",function(e){if(e.button||(e.target.closest&&e.tar
 new IntersectionObserver(function(e){vis=e.some(function(x){return x.isIntersecting})}).observe(el);
 requestAnimationFrame(tick);
 })();
+};
+if(!("IntersectionObserver" in window)){go();return}var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){io.disconnect();go()}},{rootMargin:"600px 0px"});io.observe(host)})();

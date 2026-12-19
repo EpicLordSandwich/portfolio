@@ -1,0 +1,92 @@
+/* Prečistené PurgeCSS (nepoužívané pravidlá odstránené). Originál: git história. */
+/* ===== Nové interaktívne sekcie. Stavia na tokenoch pôvodnej stránky. ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lead.cfg-lead{padding:0 1.25rem var(--gp);max-width:60ch;color:var(--cc)}
+#speed{border-top:1px solid var(--fg)}
+
+/* ---------- 1. Rýchlostný súboj ---------- */
+
+/* ---------- 3. Kalkulačka ---------- */
+
+/* ---------- 4. Konfigurátor ---------- */
+.cfg-bases{border:0;margin:0;padding:calc(var(--gp)*.7) 1.25rem}
+.cfg-bases legend{padding:0}
+.sqc{cursor:pointer}
+.sqc input{position:absolute;opacity:0;width:0;height:0}
+.cfg-tick{position:absolute;top:1rem;right:1rem;z-index:3;font:500 .6875rem var(--mo);text-transform:uppercase;letter-spacing:.06em;background:#0a0a0a;color:var(--mk);padding:.3rem .5rem;opacity:0;transition:opacity .2s}
+.sqc.sel .cfg-tick{opacity:1}
+.sqc.sel{outline:4px solid var(--mk);outline-offset:-4px}
+.sqc:focus-within{outline:4px solid var(--mk);outline-offset:3px}
+
+.cfg-add{border:0;border-top:1px solid var(--fg);margin:0;padding:calc(var(--gp)*.7) 1.25rem calc(var(--gp) + 4rem)}
+.cfg-add legend{padding:0;color:var(--cc)}
+.cfg-add .chips{margin-top:.875rem;border:0;width:auto}
+.cfg-add .chips label{border:1px solid var(--fg);margin:0 .5rem .5rem 0}
+.cfg-add .chips span b{font-weight:700;color:var(--mk)}
+.cfg-add .chips input:checked+span b{color:#0a0a0a}
+
+.cfg-sum{position:sticky;bottom:0;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;
+  padding:1rem 1.25rem;background:var(--surf);border-top:1px solid var(--fg);border-bottom:1px solid var(--fg)}
+.cfg-sum .m{color:var(--cc);display:block}
+.cfg-sum b{font:900 clamp(1.5rem,3.4vw,2.6rem)/1 var(--hd);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cfg-sum div:first-child b{color:var(--acc)}
+.cfg-sum .btn{margin-left:auto}
+
+/* ---------- Mobil ---------- */
+@media(max-width:820px){
+.cfg-sum{gap:.75rem 1.25rem}
+.cfg-sum .btn{margin-left:0;width:100%;text-align:center}
+}
+
+/* ---------- Úsporný režim ---------- */
+
+/* ochrana proti pretečeniu mriežok na úzkych obrazovkách */
+img{max-width:100%;height:auto}
+.proj,.proj-info,.proj-media,.cfg-sum>div{min-width:0}
+.proj-media,.shot{max-width:100%}
+
+/* kratšie sekcie */
+.proj{padding:calc(var(--gp)*.75) 1.25rem}
+
+/* kompaktnejšie portfólio, cenník a kontakt */
+.proj{grid-template-columns:repeat(12,minmax(0,1fr))}
+.proj-info{grid-column:1/6}
+.proj-media{grid-column:6/13}
+.shot{aspect-ratio:2/1}
+.thumb{width:6rem}
+.sqc{height:21rem}
+.sqp{line-height:1}
+.fm .fr{padding-block:.875rem}
+@media(max-width:820px){.proj-info,.proj-media{grid-column:1/-1}.shot{aspect-ratio:16/10}}
+
+/* menší zvislý rytmus medzi sekciami */
+:root{--sp:clamp(2.25rem,4.5vw,4.5rem)}
+h2{padding-bottom:calc(var(--gp)*.75)}
+
+/* ===== Svetlý režim: maslový papier, nie biela ===== */
+:root{--surf:#0e0e10;--skel1:#26262a;--skel2:#3a3a40;--acc:var(--mk)}
+html[data-theme=light]{
+  --bg:#f7f0dc;--fg:#17150d;--cc:#6a6353;
+  --surf:#ece4cd;--skel1:#ded4b8;--skel2:#cfc3a0;--acc:#5a6b00;
+  background:#f3ecd6}
+html[data-theme=light]:before{
+  background:
+    radial-gradient(62.5rem 40rem at 12% -6%,#fffdf4cc,#0000 62%),
+    radial-gradient(56.25rem 43.75rem at 92% 45%,#e3d4ac33,#0000 60%),
+    linear-gradient(172deg,#fcf7e9 0%,#f7f0dc 38%,#f0e7cf 68%,#f9f3e3 100%)}
+html[data-theme=light] body:after{mix-blend-mode:multiply;opacity:.05}
+html[data-theme=light] .c1{background:var(--surf);color:var(--fg);outline:1px solid var(--fg)}
+html[data-theme=light] .shot{background:#fffdf4}
+html[data-theme=light] .sd-lane.bad .sd-time{color:#c2341a}
+html[data-theme=light] .ck-b i{background:repeating-linear-gradient(45deg,#e0533a 0 6px,#b03320 6px 12px)}
+html[data-theme=light] .ck-b.good i{background:var(--mk)}
+html[data-theme=light] .sd-lane.bad .sd-bar i{background:repeating-linear-gradient(45deg,#e0533a 0 6px,#b03320 6px 12px)}
+
+/* prepínač v navigácii */
+.th{display:flex;align-items:center;gap:.4rem;border:0;border-left:1px solid var(--fg);background:0 0;color:inherit;
+  padding:0 1.1rem;cursor:pointer;font:500 .75rem var(--mo);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.th:hover{background:var(--fg);color:var(--bg)}
+.th i{font-style:normal;color:var(--cc)}
+.th span{color:var(--cc)}
+.th span.on{color:var(--fg)}
+.th:hover span,.th:hover i{color:inherit}

@@ -1,124 +1,60 @@
 ---
-const year = new Date().getFullYear();
+// Špeciálna pätička zo starej verzie (DVOJBODKA): kreslený nápis, ktorý reaguje na myš,
+// a farebná plocha, ktorá sa po kliknutí premení. Cesty písmen sa rátajú už pri builde.
+import "../styles/kiln.css";
+import { t, type Lang } from "../i18n";
+import { layoutWord, glyphPath, TILES } from "../scripts/kiln-core";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const f = t(lang).footer, n = t(lang).nav;
+const word = "kreatívne médiá";
+const lay = layoutWord(word);
+const tile = TILES[0];
+const year = 2026;
+const nav = [[[n.work, "#work"], [n.process, "#process"], [n.pricing, "#pricing"]], [[n.about, "#about"], [n.contact, "#contact"], [n.other, n.otherHref]]];
+const socials = [[["Instagram", "https://instagram.com/"], ["TikTok", "https://tiktok.com/"]], [["Behance", "https://behance.net/"], ["E-mail", "mailto:" + f.mail]]];
+let delay = 0; const fd = () => `--kwf-d:${(delay += 45)}ms`;
 ---
-
-<footer class="ft">
-  <div class="ft-mark" aria-label="DVOJBODKA">
-    <span>DVOJBODKA</span><i aria-hidden="true">:</i>
+<div class="ft-wrap" id="ftw">
+  <div class="ft-fixed">
+    <footer class="kwf" id="kwf" data-word={word} style="--kwf-surface:#c5fa04;--kwf-deep:#aedc00;--kwf-ink:#0a0a0a;--kwf-paper:#f4f2ee;--kwf-sans:var(--hd)">
+      <svg class="kwf-tile" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse id="kwf-disc" cx={tile.cx * 1000} cy={tile.cy * 560} rx={tile.r * 1000} ry={tile.r * 1000} fill="#c5fa04" />
+        <rect id="kwf-slab" x={tile.sx * 1000} y="0" width={tile.sw * 1000} height="560" fill="#c5fa04" />
+      </svg>
+      <div class="kwf-in-wrap">
+        <div class="kwf-top">
+          <h2 class="kwf-motto kwf-fade" style={fd()}>{f.motto.map((l) => <span>{l}</span>)}</h2>
+          <button type="button" class="kwf-key kwf-fade" style={fd()} aria-label={f.top} id="kwf-top">
+            <svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 33V2M2 12 12 2l10 10" /></svg>
+          </button>
+        </div>
+        <div class="kwf-row">
+          <div class="kwf-col kwf-addr kwf-fade" style={fd()}>
+            <h3>Kreatívne médiá</h3>
+            {f.address.map((l) => <p>{l}</p>)}
+            <p><a class="kwf-link" href={"mailto:" + f.mail}>{f.mail}</a></p>
+          </div>
+          <div role="navigation" class="kwf-col kwf-nav kwf-fade" style={fd()} aria-label={f.navTitle}>
+            <h3>{f.navTitle}</h3>
+            <div class="kwf-cols">{nav.map((col) => <ul>{col.map(([l, h]) => <li><a class:list={["kwf-link", { "lang-sw": h === n.otherHref }]} href={h} data-href={h === n.otherHref ? h : undefined}>{l}</a></li>)}</ul>)}</div>
+          </div>
+          <div class="kwf-col kwf-fade" style={fd()}>
+            <h3>{f.followTitle}</h3>
+            <div class="kwf-cols">{socials.map((col) => <ul>{col.map(([l, h]) => <li><a class="kwf-link" href={h} target={h.startsWith("http") ? "_blank" : undefined} rel="noopener">{l}</a></li>)}</ul>)}</div>
+          </div>
+        </div>
+        <p class="sr-only">Kreatívne médiá</p>
+        <svg class="kwf-word" id="kwf-word" viewBox={`0 ${lay.top} ${lay.width} ${lay.bottom - lay.top}`} aria-hidden="true">
+          {lay.letters.map((l, i) => (
+            <g class="kwf-l" style={`--kwf-d:${140 + i * 70}ms`}><path d={glyphPath(l.ch, 1, l.x)} fill="#0a0a0a" data-i={i} /></g>
+          ))}
+        </svg>
+        <div class="kwf-bar kwf-fade" style={fd()}>
+          <p class="kwf-copy">©{year} Kreatívne médiá</p>
+          <p class="kwf-reg">{f.registry} · <span id="clk"></span></p>
+          <p class="kwf-legal"><span class="ft-code" aria-hidden="true">&lt;/body&gt;&lt;/html&gt;</span></p>
+        </div>
+      </div>
+    </footer>
   </div>
-
-  <div class="ft-grid">
-    <div>
-      <span class="ft-label">( Detaily štúdia )</span>
-      <p><a href="mailto:hello@dvojbodka.sk">hello@dvojbodka.sk</a><br />Bratislava, SK</p>
-    </div>
-    <div>
-      <span class="ft-label">( Sociálne siete )</span>
-      <p>
-        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><br />
-        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a><br />
-        <a href="https://behance.net/" target="_blank" rel="noopener">Behance ↗</a>
-      </p>
-    </div>
-    <nav aria-label="Navigácia">
-      <span class="ft-label">( Navigácia )</span>
-      <p>
-        <a href="#about">O nás</a><br />
-        <a href="#work">Projekty</a><br />
-        <a href="#process">Postup</a><br />
-        <a href="#pricing">Cenník</a>
-      </p>
-    </nav>
-  </div>
-
-  <div class="ft-bar">
-    <span>© {year} DVOJBODKA:</span>
-    <span>Nenechajte sa podceniť.</span>
-    <span class="ft-code" aria-hidden="true">&lt;/body&gt;&lt;/html&gt;</span>
-  </div>
-</footer>
-
-<style>
-  .ft {
-    display: block;
-    padding: 0;
-    border-top: 1px solid var(--fg, #f4f2ee);
-    background: #000;
-    font-family: var(--mo, "Fira Code", monospace);
-  }
-  .ft-mark {
-    display: block;
-    padding: 1rem 1.25rem 2.5vw;
-    font-family: var(--hd, "Montserrat", sans-serif);
-    font-weight: 900;
-    font-size: clamp(2.5rem, 12.2vw, 11rem);
-    line-height: 0.85;
-    letter-spacing: -0.06em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    overflow: hidden;
-  }
-  .ft-mark i {
-    font-style: normal;
-    animation: ft-blink 1s steps(1) infinite;
-  }
-  .ft-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    border-top: 1px solid var(--fg, #f4f2ee);
-  }
-  .ft-grid > * {
-    padding: 1.5rem 1.25rem;
-    border-right: 1px solid var(--fg, #f4f2ee);
-  }
-  .ft-grid > *:last-child {
-    border-right: 0;
-  }
-  .ft-label {
-    display: block;
-    font-family: var(--font-space-mono, monospace);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--cc, #A7A7A7);
-  }
-  .ft-grid p {
-    margin: 0.75rem 0 0;
-  }
-  .ft a {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 3px;
-  }
-  .ft a:hover {
-    background: var(--fg, #f4f2ee);
-    color: var(--bg, #141416);
-    text-decoration: line-through;
-  }
-  .ft-bar {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.625rem;
-    padding: 1rem 1.25rem;
-    border-top: 1px solid var(--fg, #f4f2ee);
-    font-size: 0.6875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  .ft-code {
-    font-family: var(--font-doto, monospace);
-    color: var(--mk, #daf407);
-  }
-  @keyframes ft-blink {
-    50% { opacity: 0; }
-  }
-  @media (max-width: 820px) {
-    .ft-grid { grid-template-columns: 1fr; }
-    .ft-grid > * { border-right: 0; border-bottom: 1px solid var(--fg, #f4f2ee); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .ft-mark i { animation: none; }
-  }
-</style>
+</div>

@@ -1,0 +1,22 @@
+---
+// AGV: 3D dizajn robota ako bežná položka portfólia (pod webmi), s radom fotiek.
+import { t, type Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const a = t(lang).work.agv;
+const shots: [string, number, number, string][] = [
+  ["front-right", 850, 570, a.alts[0]], ["inside", 820, 750, a.alts[1]], ["rear", 1100, 720, a.alts[2]],
+  ["roof", 1400, 788, a.alts[3]], ["under", 1400, 668, a.alts[4]], ["open", 940, 840, a.alts[5]],
+];
+const tags = lang === "sk" ? ["3D dizajn", "Autodesk Inventor", "3D tlač", "Modulárna konštrukcia"] : ["3D design", "Autodesk Inventor", "3D printing", "Modular build"];
+---
+<article class="proj agv-row" id="agv">
+  <div class="proj-info">
+    <span class="m">{a.kicker}</span>
+    <h3 class="proj-name hd"><span data-name="AGV">AGV</span></h3>
+    <p>{a.lead}</p>
+    <ul class="tags">{tags.map((tg) => <li class="m">{tg}</li>)}</ul>
+  </div>
+  <ul class="agv-strip" aria-label="AGV">
+    {shots.map(([f, w, h, alt], i) => <li><img src={`/work/agv-${f}-s.webp`} srcset={`/work/agv-${f}-s.webp 640w, /work/agv-${f}.webp ${w}w`} sizes={i === 0 ? "(max-width: 820px) 72vw, 34vw" : "(max-width: 820px) 72vw, 17vw"} width={w} height={h} alt={alt} loading="lazy" decoding="async" /></li>)}
+  </ul>
+</article>

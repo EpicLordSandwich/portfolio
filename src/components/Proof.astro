@@ -1,0 +1,11 @@
+---
+// Tlačový nátlačok: farebný pruh, orezové značky a „slug“ riadok tlačiarne. Čisto dekorácia.
+import { t, type Lang } from "../i18n";
+const { lang = "sk" } = Astro.props as { lang?: Lang };
+const s = t(lang).slug;
+const date = new Date().toLocaleDateString(lang === "sk" ? "sk-SK" : "en-GB");
+---
+<div class="slug m" aria-hidden="true">
+  <span class="bars"><i style="--c:#00aeef"></i><i style="--c:#ec008c"></i><i style="--c:#fff200"></i><i style="--c:#111"></i><i style="--c:#c5fa04"></i><i style="--c:#7a7a7a"></i><i style="--c:#bdbdbd"></i></span>
+  <span>{s[0]}</span><span>{s[1]}</span><span>{date}</span><span>{s[2]}</span><span class="reg">⊕</span><span>{s[3]}</span>
+</div>

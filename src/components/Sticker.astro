@@ -1,0 +1,15 @@
+---
+// Jedna ručne vystrihnutá nálepka. Pozícia je relatívna k najbližšiemu rodičovi s position:relative.
+// eager = je na prvej obrazovke (hero), hi = najväčší prvok obrazovky (logo), dostane prednosť pri sťahovaní.
+import fs from "node:fs";
+import dims from "../stickers.json";
+interface Props { n: keyof typeof dims; x?: string; y?: string; r?: string; b?: string; rot?: number; w?: number; a?: string; cls?: string; d?: number; z?: number; eager?: boolean; hi?: boolean }
+const { n, x, y, r, b, rot = 0, w = 6, a = "*", cls = "", d = 0, z, eager = false, hi = false } = Astro.props;
+const [iw, ih] = dims[n];
+const small = fs.existsSync(`public/stickers/${n}-s.webp`);
+const sw = n === "logo-arch" ? 520 : 220;
+const srcset = small ? `/stickers/${n}-s.webp ${sw}w, /stickers/${n}.webp ${iw}w` : undefined;
+const sizes = small ? `(max-width: 820px) ${Math.round(w * 12)}px, ${Math.round(w * 22)}px` : undefined;
+const pos = [x && `left:${x}`, y && `top:${y}`, r && `right:${r}`, b && `bottom:${b}`, `--rot:${rot}deg`, `--w:${w}rem`, `--d:${d}ms`, z !== undefined && `z-index:${z}`].filter(Boolean).join(";");
+---
+<span class={`stk ${cls}`} style={pos} data-a={a} data-n={n} aria-hidden="true"><img src={`/stickers/${n}.webp`} srcset={srcset} sizes={sizes} width={iw} height={ih} alt="" loading={eager ? "eager" : "lazy"} fetchpriority={hi ? "high" : undefined} decoding="async" draggable="false" /></span>
