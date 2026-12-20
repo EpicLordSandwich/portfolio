@@ -61,7 +61,7 @@ function sync() {
   ids.forEach((id, i) => { const el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) a = i; });
   nl.forEach((e) => e.classList.toggle("on", e.getAttribute("href") === "#" + ids[a]));
   document.querySelectorAll(".lang-sw").forEach((l) => { l.href = l.dataset.href + (a ? "#" + ids[a] : ""); });
-  const chap = $("chap"); const nv = document.querySelector("nav"); if (nv) document.documentElement.style.setProperty("--navh", nv.offsetHeight + "px"); if (chap) chap.classList.toggle("off", q > 0.97 || y < 40);
+  const chap = $("chap");  if (chap) chap.classList.toggle("off", q > 0.97 || y < 40);
   if (rail && a !== cur) {
     cur = a; const t = $("rail-t"), txt = secs[a][1].toUpperCase();
     calm ? (t.textContent = txt) : scramble(t, txt);
@@ -78,6 +78,10 @@ sync();
 const tick = () => { try { $("clk").textContent = new Date().toLocaleTimeString("sk-SK", { timeZone: "Europe/Bratislava", hour: "2-digit", minute: "2-digit" }) + " : BA"; } catch (e) {} };
 tick(); setInterval(tick, 10000);
 
+
+// výška lišty pre menu a štítok kapitoly (iba pri zmene, nie pri každom posune)
+const nvEl = document.querySelector("nav");
+if (nvEl) { let nh = 0; new ResizeObserver(([e]) => { const h = Math.round(e.borderBoxSize?.[0]?.blockSize || nvEl.offsetHeight); if (h !== nh) { nh = h; document.documentElement.style.setProperty("--navh", h + "px"); } }).observe(nvEl); }
 
 // mobilné menu
 const bg = $("burger"), mn = $("mnav");

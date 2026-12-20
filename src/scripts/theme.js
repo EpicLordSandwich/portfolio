@@ -4,7 +4,7 @@ const btn = document.getElementById("th");
 const meta = document.querySelector('meta[name="theme-color"]');
 
 function apply(t) {
-  d.setAttribute("data-theme", t);
+  if (d.getAttribute("data-theme") !== t) d.setAttribute("data-theme", t);
   btn?.setAttribute("aria-pressed", String(t === "light"));
   btn?.querySelector(".t-d")?.classList.toggle("on", t === "dark");
   btn?.querySelector(".t-l")?.classList.toggle("on", t === "light");
