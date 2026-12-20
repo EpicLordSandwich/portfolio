@@ -11,3 +11,4 @@ const secs = [["hero", lang === "sk" ? "Úvod" : "Intro"], ["work", d.work.title
   <span class="rail-n m" id="rail-n">01 / {String(secs.length).padStart(2, "0")}</span>
   <ol class="rail-next" id="rail-next">{secs.slice(1, 5).map(([, l]) => <li>{l}</li>)}</ol>
 </aside>
+<div class="chap m" id="chap" aria-hidden="true"><b id="chap-n">01</b><span>/</span><span id="chap-t">{secs[0][1]}</span></div>

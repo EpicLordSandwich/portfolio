@@ -224,3 +224,15 @@ html[data-theme=light] .agv{border-top-color:var(--fg)}
 .hrow .hl{font-size:clamp(2.6rem,calc((100cqw - 25rem) / 5.6),8rem);min-width:0}
 @media(max-width:820px){.hrow .hl{font-size:clamp(2.6rem,calc(100cqw / 5.6),6rem)}}
 html:not([data-theme=light]) main{background-color:#1e1e21}
+
+/* pás medzi CRT a pätičkou (rovnaký ako nad CRT) */
+.crt{border-block:1px solid color-mix(in srgb,var(--fg) 22%,transparent)}
+.tail{height:var(--sp)}
+/* kapitola so scramble pre užšie obrazovky (kde nie je bočný index) */
+.chap{position:fixed;left:1rem;bottom:1rem;z-index:45;display:flex;gap:.5rem;align-items:baseline;padding:.45rem .7rem;background:var(--bg);border:1px solid color-mix(in srgb,var(--fg) 40%,transparent);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transition:opacity .2s,transform .2s}
+.chap b{color:var(--mk);font-weight:700}
+.chap span:nth-child(2){color:var(--cc)}
+.chap.off{opacity:0;transform:translateY(.5rem)}
+@media(min-width:1400px){.chap{display:none}}
+@media(max-width:820px){.chap{bottom:auto;top:calc(var(--navh,3.2rem) + .6rem);left:auto;right:.75rem;font-size:.62rem;padding:.3rem .5rem}}
+@media(max-width:820px){.go-w .stk{display:none}}

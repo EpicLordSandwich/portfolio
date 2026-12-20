@@ -61,9 +61,11 @@ function sync() {
   ids.forEach((id, i) => { const el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) a = i; });
   nl.forEach((e) => e.classList.toggle("on", e.getAttribute("href") === "#" + ids[a]));
   document.querySelectorAll(".lang-sw").forEach((l) => { l.href = l.dataset.href + "#" + ids[a]; });
+  const chap = $("chap"); const nv = document.querySelector("nav"); if (nv) document.documentElement.style.setProperty("--navh", nv.offsetHeight + "px"); if (chap) chap.classList.toggle("off", q > 0.97 || y < 40);
   if (rail && a !== cur) {
     cur = a; const t = $("rail-t"), txt = secs[a][1].toUpperCase();
     calm ? (t.textContent = txt) : scramble(t, txt);
+    if (chap) { $("chap-n").textContent = String(a + 1).padStart(2, "0"); calm ? ($("chap-t").textContent = txt) : scramble($("chap-t"), txt); }
     $("rail-n").textContent = String(a + 1).padStart(2, "0") + " / " + String(secs.length).padStart(2, "0");
     $("rail-next").innerHTML = ""; secs.slice(a + 1, a + 5).forEach(([, l]) => { const li = document.createElement("li"); li.textContent = l; $("rail-next").appendChild(li); });
   }
