@@ -236,3 +236,35 @@ html:not([data-theme=light]) main{background-color:#1e1e21}
 @media(min-width:1400px){.chap{display:none}}
 @media(max-width:820px){.chap{bottom:auto;top:calc(var(--navh,3.2rem) + .6rem);left:auto;right:.75rem;font-size:.62rem;padding:.3rem .5rem}}
 @media(max-width:820px){.go-w .stk{display:none}}
+
+/* ===== mobilné menu (namiesto posuvnej lišty) ===== */
+.burger,.mnav{display:none}
+@media(max-width:820px){
+  nav{overflow:visible}
+  nav a.t,nav .tg,nav .th,nav .sp{display:none}
+  nav .brand{margin-right:auto;border-right:0}
+  nav a.cta2{border-left:1px solid var(--fg);padding:0 1rem;font-size:.7rem}
+  .burger{display:flex;align-items:center;gap:.6rem;border:0;border-left:1px solid var(--fg);background:var(--mk);color:#0a0a0a;padding:0 1rem;font:700 .72rem var(--mo);letter-spacing:.08em;cursor:pointer;min-height:3rem;position:relative;z-index:2}
+  .b-i{display:grid;gap:4px;width:20px}
+  .b-i i{display:block;height:2px;background:currentColor;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}
+  .b-i i:nth-child(2){width:70%;justify-self:end}
+  .burger[aria-expanded=true]{background:#0a0a0a;color:var(--mk)}
+  .burger[aria-expanded=true] .b-i i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .burger[aria-expanded=true] .b-i i:nth-child(2){opacity:0}
+  .burger[aria-expanded=true] .b-i i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:49;background:var(--mk);color:#0a0a0a;padding:calc(var(--navh,3.2rem) + 1rem) 1.25rem calc(1.25rem + env(safe-area-inset-bottom,0px));clip-path:circle(0 at calc(100% - 3rem) 1.5rem);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+  .mnav.open{clip-path:circle(150% at calc(100% - 3rem) 1.5rem);visibility:visible}
+  .mnav:not(.open){transition:clip-path .45s cubic-bezier(.7,0,.2,1),visibility 0s .45s}
+  .mnav-top{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid #0a0a0a;padding-bottom:.6rem}
+  .mnav-l{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+  .mnav-l li{border-bottom:2px solid #0a0a0a;overflow:hidden}
+  .mnav-l a{display:flex;align-items:baseline;gap:.9rem;padding:.55rem 0;color:#0a0a0a;text-decoration:none;font:900 clamp(2.2rem,11vw,3.6rem)/1 var(--hd);text-transform:uppercase;letter-spacing:-.02em;transform:translateY(110%);transition:transform .55s cubic-bezier(.16,.9,.18,1) calc(.18s + var(--i) * .05s)}
+  .mnav-l small{font-size:.75rem;font-weight:500;letter-spacing:.06em}
+  .mnav.open .mnav-l a{transform:none}
+  .mnav-l a:active span{background:#0a0a0a;color:var(--mk)}
+  .mnav-b{display:flex;justify-content:space-between;gap:1rem;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;padding-top:1rem}
+  .mnav-b a,.mnav-b button{color:#0a0a0a;background:none;border:2px solid #0a0a0a;padding:.7rem .9rem;font:inherit;text-decoration:none;cursor:pointer}
+  html.mnav-on{overflow:hidden}
+  html.mnav-on .chap{opacity:0}
+}
+@media(max-width:820px) and (prefers-reduced-motion:reduce){.mnav,.mnav-l a{transition:none}}

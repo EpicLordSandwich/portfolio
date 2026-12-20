@@ -13,4 +13,17 @@ const n = t(lang).nav;
   <a class="tg lang-sw" href={n.otherHref} data-href={n.otherHref} hreflang={lang === "sk" ? "en" : "sk"} aria-label={`${n.other} – ${n.otherLabel}`}>{n.other}</a>
   <button class="th" type="button" id="th" aria-label={`${n.dark} / ${n.light} – ${n.theme}`}><span class="t-d">{n.dark}</span><i>/</i><span class="t-l">{n.light}</span></button>
   <a class="cta2" href="#contact">{n.write}</a>
+  <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="mnav"><span class="b-t">MENU</span><span class="b-i" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </nav>
+<div class="mnav" id="mnav" aria-hidden="true" inert>
+  <div class="mnav-top m"><span>{lang === "sk" ? "// navigácia" : "// navigation"}</span><span>05 / 05</span></div>
+  <ol class="mnav-l">
+    {[["#work", n.work], ["#process", n.process], ["#pricing", n.pricing], ["#about", n.about], ["#contact", n.contact]].map(([h, l], i) => (
+      <li style={`--i:${i}`}><a href={h}><small class="m">0{i + 1}</small><span>{l}</span></a></li>
+    ))}
+  </ol>
+  <div class="mnav-b m">
+    <a class="lang-sw" href={n.otherHref} data-href={n.otherHref} hreflang={lang === "sk" ? "en" : "sk"}>{n.other} · {n.otherLabel}</a>
+    <button type="button" class="mnav-th" aria-label={n.theme}>{n.dark} / {n.light}</button>
+  </div>
+</div>

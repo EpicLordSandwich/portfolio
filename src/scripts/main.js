@@ -60,7 +60,7 @@ function sync() {
   let a = 0;
   ids.forEach((id, i) => { const el = $(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.4) a = i; });
   nl.forEach((e) => e.classList.toggle("on", e.getAttribute("href") === "#" + ids[a]));
-  document.querySelectorAll(".lang-sw").forEach((l) => { l.href = l.dataset.href + "#" + ids[a]; });
+  document.querySelectorAll(".lang-sw").forEach((l) => { l.href = l.dataset.href + (a ? "#" + ids[a] : ""); });
   const chap = $("chap"); const nv = document.querySelector("nav"); if (nv) document.documentElement.style.setProperty("--navh", nv.offsetHeight + "px"); if (chap) chap.classList.toggle("off", q > 0.97 || y < 40);
   if (rail && a !== cur) {
     cur = a; const t = $("rail-t"), txt = secs[a][1].toUpperCase();
@@ -78,3 +78,19 @@ sync();
 const tick = () => { try { $("clk").textContent = new Date().toLocaleTimeString("sk-SK", { timeZone: "Europe/Bratislava", hour: "2-digit", minute: "2-digit" }) + " : BA"; } catch (e) {} };
 tick(); setInterval(tick, 10000);
 
+
+// mobilné menu
+const bg = $("burger"), mn = $("mnav");
+if (bg && mn) {
+  const set = (o) => {
+    bg.setAttribute("aria-expanded", String(o));
+    mn.classList.toggle("open", o); mn.toggleAttribute("inert", !o); mn.setAttribute("aria-hidden", String(!o));
+    document.documentElement.classList.toggle("mnav-on", o);
+    bg.querySelector(".b-t").textContent = o ? (document.documentElement.lang === "sk" ? "ZAVRIEŤ" : "CLOSE") : "MENU";
+  };
+  bg.addEventListener("click", () => set(bg.getAttribute("aria-expanded") !== "true"));
+  mn.querySelectorAll(".mnav-l a").forEach((a) => a.addEventListener("click", () => set(false)));
+  mn.querySelector(".mnav-th")?.addEventListener("click", () => $("th")?.click());
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && mn.classList.contains("open")) { set(false); bg.focus(); } });
+  matchMedia("(min-width:821px)").addEventListener("change", (m) => m.matches && set(false));
+}
