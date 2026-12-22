@@ -281,3 +281,12 @@ html:not([data-theme=light]) main{background-color:#1e1e21}
   nav .th::before{content:"◐";font-size:1rem;line-height:1}
   nav a.cta2{padding:0 .8rem}
 }
+
+/* Unbounded je širší font: veľkosti doladené, aby nič nepretekalo */
+.hrow .hl{font-size:clamp(2.4rem,calc((100cqw - 25rem) / 7),6.5rem)}
+@media(max-width:820px){.hrow .hl{font-size:clamp(2.1rem,calc((100cqw - 2.5rem) / 6.3),4.8rem)}}
+#process .pn{font-size:clamp(2.2rem,3vw,2.8rem)}
+.big,.cs .big{font-size:clamp(2rem,3.2vw,3rem)}
+.case .proj-name{font-size:clamp(2.3rem,7.4vw,6.4rem)}
+@media(max-width:360px){.pr h3,h2.hd{font-size:1.55rem}.big,.cs .big{font-size:1.7rem}}
+fieldset.cfg-bases{min-width:0}@media(max-width:360px){.cfg-bases .sq{min-width:0}.cfg-bases{padding-inline:.5rem}}
